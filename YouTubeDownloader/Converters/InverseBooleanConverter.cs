@@ -5,7 +5,7 @@ using System.Windows.Data;
 namespace YouTubeDownloader.Converters;
 
 /// <summary>
-ממיר הפוך לבוליאני: אמת הופך לשקר ולהפך. שימושי לכפתורים שצריכים להיות מושבתים בעת עומס.
+Inverts a boolean: true becomes false and vice versa. Useful for buttons that need to be disabled under load.
 /// </summary>
 public class InverseBooleanConverter : IValueConverter
 {

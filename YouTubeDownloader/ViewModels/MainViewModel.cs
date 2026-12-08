@@ -16,8 +16,8 @@ using YouTubeDownloader.Services;
 namespace YouTubeDownloader.ViewModels;
 
 /// <summary>
-מודל הצמה הראשי של התוכנה. מנהל את המצב המשותף לכל המסכים,
-את רשימת ההורדות, את ההיסטוריה הקבועה ואת הפקודות לביצוע הורדות.
+Main view model of the application. Manages shared state across all screens,
+the downloads list, persistent history, and download commands.
 /// </summary>
 public class MainViewModel : ViewModelBase
 {
@@ -26,7 +26,7 @@ public class MainViewModel : ViewModelBase
     private readonly SynchronizationContext _uiContext;
     private readonly CancellationTokenSource _globalCts = new();
 
-    // נתיב לקובץ היסטוריית ההורדות הקבועה
+    // Path to persistent download history file
     private readonly string _historyFilePath;
 
     public MainViewModel()
@@ -41,24 +41,24 @@ public class MainViewModel : ViewModelBase
         Directory.CreateDirectory(appData);
         _historyFilePath = Path.Combine(appData, "download_history.json");
 
-        // אפשרויות איכות הורדה
+        // Download quality options
         FormatOptions = new List<FormatOption>
         {
-            new("הטוב ביותר (עד 1080p)", "bestvideo[height<=1080]+bestaudio/best[height<=1080]/best", false),
-            new("טוב (עד 720p)", "bestvideo[height<=720]+bestaudio/best[height<=720]/best", false),
-            new("מיטבי זמין (best)", "bestvideo+bestaudio/best", false),
-            new("שמע בלבד (MP3)", "bestaudio/best", true)
+            new("Best quality (up to 1080p)", "bestvideo[height<=1080]+bestaudio/best[height<=1080]/best", false),
+            new("Good quality (up to 720p)", "bestvideo[height<=720]+bestaudio/best[height<=720]/best", false),
+            new("Best available (best)", "bestvideo+bestaudio/best", false),
+            new("Audio only (MP3)", "bestaudio/best", true)
         };
         SelectedFormat = FormatOptions[0];
 
-        // פורמט קובץ פלט
-        OutputFormats = new List<string> { "MP4", "MKV", "WebM", "MP3 (שמע)" };
+        // Output file format
+        OutputFormats = new List<string> { "MP4", "MKV", "WebM", "MP3 (Audio)" };
         SelectedOutputFormat = OutputFormats[0];
 
-        // נתיב ברירת מחדל להורדות
+        // Default download path
         DownloadPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "YouTubeDownloader");
 
-        // פקודות
+        // Commands
         BrowseFolderCommand = new RelayCommand(_ => BrowseFolder());
         ImportCookiesFileCommand = new RelayCommand(_ => ImportCookiesFile());
         ClearCookiesCommand = new RelayCommand(_ => ClearCookies());
@@ -67,15 +67,15 @@ public class MainViewModel : ViewModelBase
         ClearCompletedCommand = new RelayCommand(_ => ClearCompleted(), _ => Downloads.Any(d => d.Status == DownloadStatus.Completed));
         ClearLogCommand = new RelayCommand(_ => LogEntries.Clear());
         OpenDownloadFolderCommand = new RelayCommand(_ => OpenDownloadFolder());
-        TestCookiesCommand = new RelayCommand(async => await TestCookiesAsync());
+        TestCookiesCommand = new RelayCommand(async _ => await TestCookiesAsync());
         OpenHistoryFolderCommand = new RelayCommand(_ => OpenHistoryFolder());
         ClearHistoryCommand = new RelayCommand(_ => ClearHistory(), _ => DownloadHistory.Count > 0);
 
-        // טעינת היסטוריה קבועה אם קיימת
+        // Load persistent history if it exists
         LoadHistory();
     }
 
-    // ==================== מצב כללי ====================
+    // ==================== General state ====================
 
     private string _url = string.Empty;
     public string Url
@@ -85,7 +85,7 @@ public class MainViewModel : ViewModelBase
     }
 
     /// <summary>
-    מספר קישורים, כל אחד בשורה נפרדת (להורדה מרובה בבת אחת).
+    Multiple URLs, each on a separate line (for bulk download at once).
     /// </summary>
     private string _urls = string.Empty;
     public string Urls
@@ -133,7 +133,7 @@ public class MainViewModel : ViewModelBase
         set => SetProperty(ref _selectedTabIndex, value);
     }
 
-    private string _statusMessage = "מוכן";
+    private string _statusMessage = "Ready";
     public string StatusMessage
     {
         get => _statusMessage;
@@ -151,7 +151,7 @@ public class MainViewModel : ViewModelBase
     public ObservableCollection<DownloadItem> DownloadHistory { get; } = new();
     public ObservableCollection<string> LogEntries { get; } = new();
 
-    // ==================== קוקיז ====================
+    // ==================== Cookies ====================
 
     private string _selectedBrowser = string.Empty;
     public string SelectedBrowser
@@ -176,9 +176,9 @@ public class MainViewModel : ViewModelBase
     {
         get
         {
-            if (_cookie.HasCookies) return "קובץ קוקיז נטען ומוכן לשימוש";
-            if (!string.IsNullOrWhiteSpace(SelectedBrowser)) return $"ייבוא מדפדפן: {SelectedBrowser}";
-            return "אין קוקיז – ייתכן שחלק מהסרטונים יחסומים";
+            if (_cookie.HasCookies) return "Cookie file loaded and ready";
+            if (!string.IsNullOrWhiteSpace(SelectedBrowser)) return $"Browser import: {SelectedBrowser}";
+            return "No cookies - some videos may be blocked";
         }
     }
 
@@ -194,12 +194,12 @@ public class MainViewModel : ViewModelBase
     public ICommand OpenHistoryFolderCommand { get; }
     public ICommand ClearHistoryCommand { get; }
 
-    // ==================== אתחול ראשוני ====================
+    // ==================== Initialization ====================
 
     public async Task EnsureYtDlpAsync()
     {
         IsBusy = true;
-        StatusMessage = "מוודא את מנוע ההורדה...";
+        StatusMessage = "Checking download engine...";
         try
         {
             var ok = await _ytDlp.EnsureYtDlpAsync(new Progress<string>(s =>
@@ -209,17 +209,17 @@ public class MainViewModel : ViewModelBase
 
             if (ok)
             {
-                StatusMessage = "המערכת מוכנה להורדה";
+                StatusMessage = "System ready for download";
                 RefreshBrowsers();
             }
             else
             {
-                StatusMessage = "אזהרה: מנוע ההורדה לא זמין – הורדות עשויות להיכשל";
+                StatusMessage = "Warning: download engine not available - downloads may fail";
             }
         }
         catch (Exception ex)
         {
-            StatusMessage = $"שגיאה באתחול: {ex.Message}";
+            StatusMessage = $"Initialization error: {ex.Message}";
         }
         finally
         {
@@ -236,16 +236,16 @@ public class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(CookieStatusText));
     }
 
-    // ==================== עזרי ממשק ====================
+    // ==================== UI Helpers ====================
 
     private void BrowseFolder()
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "בחר תיקיית יעד להורדות",
+            Title = "Select target folder for downloads",
             CheckFileExists = false,
             CheckPathExists = true,
-            FileName = "בחירת תיקייה",
+            FileName = "Select Folder",
             ValidateNames = false,
             DereferenceLinks = true
         };
@@ -263,15 +263,15 @@ public class MainViewModel : ViewModelBase
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "בחר קובץ cookies.txt",
-            Filter = "קובץ קוקיז|cookies.txt|כל הקבצים|*.*",
+            Title = "Select cookies.txt file",
+            Filter = "Cookie file|cookies.txt|All files|*.*",
             Multiselect = false
         };
         if (dialog.ShowDialog() == true)
         {
             var (ok, msg) = _cookie.ImportFromFile(dialog.FileName);
             StatusMessage = msg;
-            Log(ok ? $"ייבוא קוקיז הצליח: {msg}" : $"ייבוא קוקיז נכשל: {msg}");
+            Log(ok ? $"Cookie import succeeded: {msg}" : $"Cookie import failed: {msg}");
             OnPropertyChanged(nameof(CookieFileExists));
             OnPropertyChanged(nameof(CookieStatusText));
             UseCookieFile = ok;
@@ -282,8 +282,8 @@ public class MainViewModel : ViewModelBase
     {
         _cookie.Clear();
         UseCookieFile = false;
-        StatusMessage = "הקוקיז נוקו";
-        Log("ניקוי קוקיז בוצע");
+        StatusMessage = "Cookies cleared";
+        Log("Cookie clearing completed");
         OnPropertyChanged(nameof(CookieFileExists));
         OnPropertyChanged(nameof(CookieStatusText));
     }
@@ -293,30 +293,30 @@ public class MainViewModel : ViewModelBase
         var arg = _cookie.GetYtDlpCookieArg(SelectedBrowser, UseCookieFile);
         if (string.IsNullOrWhiteSpace(arg))
         {
-            StatusMessage = "לא נבחר מקור קוקיז לבדיקה";
+            StatusMessage = "No cookie source selected for testing";
             return;
         }
 
-        StatusMessage = "בודק את תקפות הקוקיז...";
+        StatusMessage = "Checking cookie validity...";
         IsBusy = true;
         try
         {
             var info = await _ytDlp.GetVideoInfoAsync("https://www.youtube.com/watch?v=jNQXAC9IVRw", arg, _globalCts.Token);
             if (info != null)
             {
-                StatusMessage = "הקוקיז תקינים ועובדים";
-                Log($"בדיקת קוקיז הצליחה – אותר הסרטון: {info.Title}");
+                StatusMessage = "Cookies are valid and working";
+                Log($"Cookie check succeeded - found video: {info.Title}");
             }
             else
             {
-                StatusMessage = "בדיקת הקוקיז לא החזירה תוצאה";
-                Log("בדיקת קוקיז: לא התקבל מידע");
+                StatusMessage = "Cookie check returned no result";
+                Log("Cookie check: no information received");
             }
         }
         catch (Exception ex)
         {
-            StatusMessage = $"בדיקת קוקיז נכשלה: {ex.Message}";
-            Log($"שגיאת בדיקת קוקיז: {ex.Message}");
+            StatusMessage = $"Cookie check failed: {ex.Message}";
+            Log($"Cookie check error: {ex.Message}");
         }
         finally
         {
@@ -333,7 +333,7 @@ public class MainViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            StatusMessage = $"לא ניתן לפתוח את התיקייה: {ex.Message}";
+            StatusMessage = $"Cannot open folder: {ex.Message}";
         }
     }
 
@@ -347,11 +347,11 @@ public class MainViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            StatusMessage = $"לא ניתן לפתוח את תיקיית ההיסטוריה: {ex.Message}";
+            StatusMessage = $"Cannot open history folder: {ex.Message}";
         }
     }
 
-    // ==================== היסטוריית הורדות קבועה ====================
+    // ==================== Persistent download history ====================
 
     private void LoadHistory()
     {
@@ -362,11 +362,11 @@ public class MainViewModel : ViewModelBase
             var items = JsonSerializer.Deserialize<List<DownloadItem>>(json) ?? new List<DownloadItem>();
             foreach (var item in items)
                 DownloadHistory.Add(item);
-            Log($"נטען היסטוריית הורדות ({DownloadHistory.Count} פריטים)");
+            Log($"Download history loaded ({DownloadHistory.Count} items)");
         }
         catch (Exception ex)
         {
-            Log($"שגיאה בטעינת היסטוריה: {ex.Message}");
+            Log($"Error loading history: {ex.Message}");
         }
     }
 
@@ -379,13 +379,13 @@ public class MainViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            Log($"שגיאה בשמירת היסטוריה: {ex.Message}");
+            Log($"Error saving history: {ex.Message}");
         }
     }
 
     private void AddToHistory(DownloadItem item)
     {
-        // הוספת העת להיסטוריה עם מצב נוכחי
+        // Add a copy to history with current state
         var historyItem = new DownloadItem(item.Id, item.Title, item.Url, _ytDlp, _ => { })
         {
             Format = item.Format,
@@ -406,16 +406,16 @@ public class MainViewModel : ViewModelBase
     {
         DownloadHistory.Clear();
         SaveHistory();
-        StatusMessage = "ההיסטוריה נוקתה";
-        Log("היסטוריית ההורדות נוקתה");
+        StatusMessage = "History cleared";
+        Log("Download history cleared");
         ClearHistoryCommand.RaiseCanExecuteChanged();
     }
 
-    // ==================== הורדות ====================
+    // ==================== Downloads ====================
 
     private async Task StartDownloadAsync(string tab)
     {
-        // איסוף קישורים משדה ה-Urls הרב-שורתי או משדה ה-Url הבודד
+        // Collect URLs from multi-line Urls field or single Url field
         var urlList = new List<string>();
 
         if (!string.IsNullOrWhiteSpace(Urls))
@@ -434,13 +434,13 @@ public class MainViewModel : ViewModelBase
 
         if (urlList.Count == 0)
         {
-            StatusMessage = "אנא הזן קישור יוטיוב אחד לפחות";
+            StatusMessage = "Please enter at least one YouTube URL";
             return;
         }
 
         if (!_ytDlp.IsYtDlpAvailable)
         {
-            StatusMessage = "מנוע ההורדה עדיין לא מוכן, אנא המתן";
+            StatusMessage = "Download engine not ready yet, please wait";
             return;
         }
 
@@ -450,26 +450,26 @@ public class MainViewModel : ViewModelBase
         foreach (var singleUrl in urlList)
         {
             var id = Guid.NewGuid().ToString("N")[..8];
-            var item = new DownloadItem(id, "מעבד...", singleUrl, _ytDlp, d => { })
+            var item = new DownloadItem(id, "Processing...", singleUrl, _ytDlp, d => { })
             {
                 Format = SelectedOutputFormat
             };
             Downloads.Insert(0, item);
-            Log($"מתחיל הורדה ({tab}): {singleUrl}");
+            Log($"Starting download ({tab}): {singleUrl}");
 
             try
             {
                 item.Status = DownloadStatus.Preparing;
 
-                // אם זה וידאו בודד – ננסה לאחזר כותרת אמיתית
-                string title = "סרטון יוטיוב";
+                // If single video - try to fetch real title
+                string title = "YouTube video";
                 if (tab == "video")
                 {
                     var info = await _ytDlp.GetVideoInfoAsync(singleUrl, cookieArg, _globalCts.Token);
                     if (info != null)
                     {
                         title = info.Title;
-                        Log($"אותר סרטון: {title} ({info.DurationText})");
+                        Log($"Found video: {title} ({info.DurationText})");
                     }
                 }
 
@@ -491,31 +491,31 @@ public class MainViewModel : ViewModelBase
 
                 if (success)
                 {
-                    StatusMessage = "ההורדה הסתיימה בהצלחה";
-                    Log($"הושלם: {item.Title}");
+                    StatusMessage = "Download completed successfully";
+                    Log($"Completed: {item.Title}");
                 }
                 else
                 {
-                    StatusMessage = $"ההורדה נכשלה: {error}";
-                    Log($"נכשל: {item.Title} — {error}");
+                    StatusMessage = $"Download failed: {error}";
+                    Log($"Failed: {item.Title} - {error}");
                 }
 
-                // הוספה להיסטוריה הקבועה בסיום כל הורדה
+                // Add to persistent history after each download
                 AddToHistory(item);
             }
             catch (OperationCanceledException)
             {
                 item.Status = DownloadStatus.Cancelled;
-                StatusMessage = "ההורדה בוטלה";
-                Log($"בוטל: {item.Title}");
+                StatusMessage = "Download cancelled";
+                Log($"Cancelled: {item.Title}");
                 AddToHistory(item);
             }
             catch (Exception ex)
             {
                 item.Status = DownloadStatus.Failed;
                 item.ErrorMessage = ex.Message;
-                StatusMessage = $"שגיאה: {ex.Message}";
-                Log($"שגיאה בהורדה: {ex.Message}");
+                StatusMessage = $"Error: {ex.Message}";
+                Log($"Download error: {ex.Message}");
                 AddToHistory(item);
             }
         }
@@ -530,8 +530,8 @@ public class MainViewModel : ViewModelBase
         {
             if (d.IsCancellable) d.Status = DownloadStatus.Cancelled;
         }
-        StatusMessage = "ביטול כל ההורדות הפעילות";
-        Log("בוטלו כל ההורדות הפעילות");
+        StatusMessage = "Cancelling all active downloads";
+        Log("All active downloads cancelled");
         CancelAllCommand.RaiseCanExecuteChanged();
     }
 
@@ -539,8 +539,8 @@ public class MainViewModel : ViewModelBase
     {
         var completed = Downloads.Where(d => d.Status == DownloadStatus.Completed).ToList();
         foreach (var d in completed) Downloads.Remove(d);
-        StatusMessage = $"נוקו {completed.Count} פריטים שהושלמו";
-        Log($"נוקו {completed.Count} פריטים שהושלמו מהרשימה");
+        StatusMessage = $"Cleared {completed.Count} completed items";
+        Log($"Cleared {completed.Count} completed items from list");
         ClearCompletedCommand.RaiseCanExecuteChanged();
     }
 
@@ -559,7 +559,7 @@ public class MainViewModel : ViewModelBase
 }
 
 /// <summary>
-אפשרות איכות להורדה שמוצגת ברשימה הנבחרת בממשק.
+Download quality option shown in the UI selection list.
 /// </summary>
 public class FormatOption
 {

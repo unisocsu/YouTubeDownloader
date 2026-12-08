@@ -4,8 +4,8 @@ using System.Windows.Input;
 namespace YouTubeDownloader.Commands;
 
 /// <summary>
-יישום פשוט של ICommand שמקשר בין פעולה למבצע בדליגטים.
-נפוץ בדפוס MVVM ללא ספריות חיצוניות.
+Simple implementation of ICommand that connects an action to a delegate.
+Commonly used in MVVM pattern without external libraries.
 /// </summary>
 public class RelayCommand : ICommand
 {

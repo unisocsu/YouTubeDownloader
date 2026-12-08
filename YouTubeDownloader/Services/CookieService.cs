@@ -6,8 +6,8 @@ using System.Text.RegularExpressions;
 namespace YouTubeDownloader.Services;
 
 /// <summary>
-מטפל בייבוא קוקיז מקובץ מסוג Netscape או מדפדפן מותקן.
-yt-dlp תומך בפורמט זה ובמשיכת קוקיז מכרום, אדג' ופיירפוקס.
+Handles cookie import from Netscape format files or installed browsers.
+yt-dlp supports this format and can extract cookies from Chrome, Edge, and Firefox.
 /// </summary>
 public class CookieService
 {
@@ -27,12 +27,12 @@ public class CookieService
     public bool HasCookies => File.Exists(_cookiesFilePath) && new FileInfo(_cookiesFilePath).Length > 0;
 
     /// <summary>
-    מייבא קובץ cookies.txt לאחר ולידציה בסיסית של פורמט NetScape.
+    Imports cookies.txt file with basic NetScape format validation.
     /// </summary>
     public (bool Success, string Message) ImportFromFile(string sourceFilePath)
     {
         if (!File.Exists(sourceFilePath))
-            return (false, "הקובץ שצוין לא נמצא.");
+            return (false, "The specified file was not found.");
 
         try
         {
@@ -47,19 +47,19 @@ public class CookieService
             }
 
             if (validLines == 0)
-                return (false, "לא נמצאו שורות קוקיז תקינות בפורמט NetScape בקובץ.");
+                return (false, "No valid NetScape cookie records found in the file.");
 
             File.Copy(sourceFilePath, _cookiesFilePath, overwrite: true);
-            return (true, $"הקובץ יובא בהצלחה ({validLines} רשומות קוקיז).");
+            return (true, $"File imported successfully ({validLines} cookie records).");
         }
         catch (Exception ex)
         {
-            return (false, $"שגיאה בייבוא הקובץ: {ex.Message}");
+            return (false, $"Error importing file: {ex.Message}");
         }
     }
 
     /// <summary>
-    מוחק את קובץ הקוקיז המאוחסן.
+    Deletes the stored cookie file.
     /// </summary>
     public void Clear()
     {
@@ -67,11 +67,11 @@ public class CookieService
         {
             if (File.Exists(_cookiesFilePath)) File.Delete(_cookiesFilePath);
         }
-        catch { /* נשתוק בשגיאת מחיקה */ }
+        catch { /* Ignore deletion error */ }
     }
 
     /// <summary>
-    מחזיר רשימת דפדפנים ש־yt-dlp יכול לשלוף מהם קוקיז ואשר מותקנים במערכת.
+    Returns a list of browsers that yt-dlp can extract cookies from and are installed on the system.
     /// </summary>
     public List<string> DetectAvailableBrowsers()
     {
@@ -116,8 +116,8 @@ public class CookieService
     }
 
     /// <summary>
-    מייצר את המחרוזת שיש להעביר ל־yt-dlp עבור ייבוא מדפדפן.
-    /// מותיר ריק אם לא נבחר דפדפן או קובץ.
+    Generates the string to pass to yt-dlp for importing from browser.
+    /// Returns empty if no browser or file is selected.
     /// </summary>
     public string GetYtDlpCookieArg(string? selectedBrowser, bool useCookieFile)
     {
@@ -127,7 +127,7 @@ public class CookieService
     }
 
     /// <summary>
-    בודק האם מחרוזת נראית כקובץ cookies.txt תקין.
+    Checks if a string looks like a valid cookies.txt file.
     /// </summary>
     public static bool LooksLikeCookieFile(string path)
     {

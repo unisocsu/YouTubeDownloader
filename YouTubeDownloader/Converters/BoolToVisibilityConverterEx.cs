@@ -6,7 +6,7 @@ using System.Windows.Data;
 namespace YouTubeDownloader.Converters;
 
 /// <summary>
-ממיר בוליאני לנראות עם תמיכה במפר 'inverse' להפוך את ההצגה.
+Converts boolean to Visibility with support for 'inverse' parameter to flip visibility.
 /// </summary>
 public class BoolToVisibilityConverterEx : IValueConverter
 {

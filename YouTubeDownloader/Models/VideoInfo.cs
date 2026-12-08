@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace YouTubeDownloader.Models;
 
 /// <summary>
-/// מידע על וידאו בודד שמחזיר yt-dlp בפורמט JSON.
+Information about a single video returned by yt-dlp in JSON format.
 /// </summary>
 public class VideoInfo
 {
@@ -42,7 +42,7 @@ public class VideoInfo
     {
         get
         {
-            if (!Duration.HasValue) return "לא ידוע";
+            if (!Duration.HasValue) return "Unknown";
             var ts = TimeSpan.FromSeconds(Duration.Value);
             return ts.ToString(ts.Hours > 0 ? @"h\:mm\:ss" : @"m\:ss");
         }
@@ -50,7 +50,7 @@ public class VideoInfo
 }
 
 /// <summary>
-/// פריט ברשימת הורדה של פלייליסט או ערוץ (מצב שטוח --flat-playlist).
+An item in a flat playlist or channel download list (--flat-playlist mode).
 /// </summary>
 public class PlaylistEntry
 {

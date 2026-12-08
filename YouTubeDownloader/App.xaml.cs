@@ -3,7 +3,7 @@ using System.Windows;
 namespace YouTubeDownloader;
 
 /// <summary>
-/// כיתת היישום הראשית.
+Main application class.
 /// </summary>
 public partial class App : Application
 {
@@ -11,10 +11,10 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        // מניעת סגירת היישום כאשר חלון הראשי נסגר באופן לא צפוי
+        // Prevent the application from closing when the main window closes unexpectedly
         ShutdownMode = ShutdownMode.OnMainWindowClose;
 
-        // לוודא שספריית ההורדות קיימת
+        // Ensure the downloads directory exists
         try
         {
             var appData = System.IO.Path.Combine(
@@ -24,7 +24,7 @@ public partial class App : Application
         }
         catch
         {
-            // התיקייה תיווצר מאוחר יותר בעת הצורך
+            // The directory will be created later when needed
         }
     }
 }

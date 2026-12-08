@@ -5,20 +5,20 @@ using YouTubeDownloader.Services;
 namespace YouTubeDownloader.Models;
 
 /// <summary>
-/// סטטוס אפשרי של פריט הורדה.
+Possible status of a download item.
 /// </summary>
 public enum DownloadStatus
 {
-    Queued,      // ממתין בתור
-    Preparing,   // מכין את ההורדה (איתור מידע)
-    Downloading, // מוריד כעת
-    Completed,   // הושלם בהצלחה
-    Failed,      // נכשל
-    Cancelled    // בוטל על ידי המשתמש
+    Queued,      // Waiting in queue
+    Preparing,   // Preparing download (fetching info)
+    Downloading, // Currently downloading
+    Completed,   // Completed successfully
+    Failed,      // Failed
+    Cancelled    // Cancelled by user
 }
 
 /// <summary>
-/// פריט אחד ברשימת ההורדות הפעילות או בהיסטוריה.
+A single item in the active downloads list or history.
 /// </summary>
 public class DownloadItem : ViewModelBase
 {
@@ -98,13 +98,13 @@ public class DownloadItem : ViewModelBase
 
     public string StatusText => Status switch
     {
-        DownloadStatus.Queued => "ממתין",
-        DownloadStatus.Preparing => "מכין...",
-        DownloadStatus.Downloading => "מוריד",
-        DownloadStatus.Completed => "הושלם",
-        DownloadStatus.Failed => "נכשל",
-        DownloadStatus.Cancelled => "בוטל",
-        _ => "לא ידוע"
+        DownloadStatus.Queued => "Waiting",
+        DownloadStatus.Preparing => "Preparing...",
+        DownloadStatus.Downloading => "Downloading",
+        DownloadStatus.Completed => "Completed",
+        DownloadStatus.Failed => "Failed",
+        DownloadStatus.Cancelled => "Cancelled",
+        _ => "Unknown"
     };
 
     public ICommand CancelCommand => new RelayCommand(_ =>

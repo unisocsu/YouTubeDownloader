@@ -4,7 +4,7 @@ using YouTubeDownloader.ViewModels;
 namespace YouTubeDownloader;
 
 /// <summary>
-/// חלון הראשי של תוכנת ההורדה מיוטיוב.
+Main window of the YouTube downloader application.
 /// </summary>
 public partial class MainWindow : Window
 {
@@ -12,11 +12,11 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
-        // יצירת מודל הצמה וקישורו למסגרת הנתונים של החלון
+        // Create view model and bind to window data context
         var viewModel = new MainViewModel();
         DataContext = viewModel;
 
-        // סגירת היישום בסגירת החלון
+        // Close application when window closes
         Closed += (_, _) =>
         {
             viewModel.Dispose();
@@ -25,7 +25,7 @@ public partial class MainWindow : Window
 
     private void Window_Loaded(object sender, RoutedEventArgs e)
     {
-        // התחלת בדיקה והורדה של yt-dlp ברקע
+        // Start yt-dlp check and download in background
         _ = ((MainViewModel)DataContext).EnsureYtDlpAsync();
     }
 }

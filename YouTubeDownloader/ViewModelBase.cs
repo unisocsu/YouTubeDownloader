@@ -8,8 +8,8 @@ using System.Runtime.CompilerServices;
 namespace YouTubeDownloader;
 
 /// <summary>
-/// מחלקת בסיס לכל מודלי הצמה (ViewModels) ביישום.
-/// מיישמת את INotifyPropertyChanged לצורך עדכון אוטומטי של הממשק.
+Base class for all ViewModels in the application.
+Implements INotifyPropertyChanged for automatic UI updates.
 /// </summary>
 public abstract class ViewModelBase : INotifyPropertyChanged, IDisposable
 {
@@ -45,7 +45,7 @@ public abstract class ViewModelBase : INotifyPropertyChanged, IDisposable
 }
 
 /// <summary>
-helper להעברת אוסף עם התראות על שינויים (נוח ליצירת רשימות במהירות).
+Helper to add a range of items to an observable collection (useful for quickly creating lists).
 /// </summary>
 public static class ObservableCollectionExtensions
 {

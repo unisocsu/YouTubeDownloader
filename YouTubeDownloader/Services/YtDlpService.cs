@@ -12,11 +12,11 @@ using YouTubeDownloader.Models;
 namespace YouTubeDownloader.Services;
 
 /// <summary>
-עוטף את כלי השורת פקודה yt-dlp:
-הורדה אוטומטית של הקובץ הרצה בפעם הראשונה,
-אחזור מידע על וידאו,
-רשימת פריטים בפלייליסט/ערוץ,
-ביצוע הורדה עם דיווח התקדמות בזמן אמת.
+Wraps the yt-dlp command line tool:
+Downloads the executable on first run,
+Retrieves video information,
+Lists playlist/channel items,
+Performs download with real-time progress reporting.
 /// </summary>
 public class YtDlpService : IDisposable
 {
@@ -43,7 +43,7 @@ public class YtDlpService : IDisposable
     public int ActiveDownloads => _activeProcesses.Count;
 
     /// <summary>
-    מוריד את yt-dlp.exe מגיטהאב אם הוא עדיין לא קיים באופן מקומי.
+    Downloads yt-dlp.exe from GitHub if it does not already exist locally.
     /// </summary>
     public async Task<bool> EnsureYtDlpAsync(IProgress<string>? status = null, CancellationToken ct = default)
     {
@@ -51,7 +51,7 @@ public class YtDlpService : IDisposable
         {
             if (File.Exists(_ytDlpPath)) return true;
 
-            status?.Report("מוריד את מנוע ההורדה yt-dlp בפעם הראשונה...");
+            status?.Report("Downloading yt-dlp engine for the first time...");
             using var client = new HttpClient();
             client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("YouTubeDownloader", "1.0"));
 
@@ -62,18 +62,18 @@ public class YtDlpService : IDisposable
             using var fs = File.Create(_ytDlpPath);
             await response.Content.CopyToAsync(fs, 81920, ct);
 
-            status?.Report("המנוע yt-dlp הורד בהצלחה.");
+            status?.Report("The yt-dlp engine downloaded successfully.");
             return true;
         }
         catch (Exception ex)
         {
-            status?.Report($"שגיאה בהורדת המנוע: {ex.Message}");
+            status?.Report($"Error downloading engine: {ex.Message}");
             return false;
         }
     }
 
     /// <summary>
-    מריץ את yt-dlp ומחזיר את הפלט הסטנדרטי כמחרוזת.
+    Runs yt-dlp and returns standard output as a string.
     /// </summary>
     private async Task<string> RunAndCaptureAsync(IEnumerable<string> arguments, CancellationToken ct = default)
     {
@@ -89,14 +89,14 @@ public class YtDlpService : IDisposable
             StandardErrorEncoding = System.Text.Encoding.UTF8
         };
 
-        using var process = Process.Start(psi) ?? throw new InvalidOperationException("לא ניתן להריץ את yt-dlp");
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException("Cannot run yt-dlp");
         var output = await process.StandardOutput.ReadToEndAsync(ct);
         await process.WaitForExitAsync(ct);
         return output;
     }
 
     /// <summary>
-    מאחזר מידע על וידאו בודד בפורמט JSON דרך --dump-json.
+    Retrieves information about a single video in JSON format via --dump-json.
     /// </summary>
     public async Task<VideoInfo?> GetVideoInfoAsync(string url, string? cookieArg = null, CancellationToken ct = default)
     {
@@ -118,7 +118,7 @@ public class YtDlpService : IDisposable
     }
 
     /// <summary>
-    מחזיר רשימת פריטים (מצב שטוח) מפלייליסט או ערוץ דרך --flat-playlist.
+    Returns a flat list of items from a playlist or channel via --flat-playlist.
     /// </summary>
     public async Task<List<PlaylistEntry>> ListPlaylistAsync(string url, string? cookieArg = null, CancellationToken ct = default)
     {
@@ -144,7 +144,7 @@ public class YtDlpService : IDisposable
             }
             catch
             {
-                // שורות לא תקינות מתעלמות
+                // Invalid lines are ignored
             }
         }
 
@@ -152,7 +152,7 @@ public class YtDlpService : IDisposable
     }
 
     /// <summary>
-    מבצע הורדה של וידאו/פלייליסט עם דיווח התקדמות לפריט.
+    Performs download of video/playlist with progress reporting per item.
     /// </summary>
     public async Task<(bool Success, string FilePath, string Error)> DownloadAsync(
         string url,
@@ -219,9 +219,9 @@ public class YtDlpService : IDisposable
         lock (_lock)
         {
             if (_activeProcesses.Count >= 5)
-                return (false, string.Empty, "הגעת למגבלת ההורדות המקבילות (5).");
+                return (false, string.Empty, "Reached concurrent download limit (5).");
             process = Process.Start(psi);
-            if (process == null) return (false, string.Empty, "לא ניתן להפעיל את yt-dlp");
+            if (process == null) return (false, string.Empty, "Cannot run yt-dlp");
             _activeProcesses.Add(process);
         }
 
@@ -244,7 +244,7 @@ public class YtDlpService : IDisposable
 
                 if (line.Contains("[ffmpeg]") || line.Contains("has already been downloaded"))
                 {
-                    // ננסה לאתר את הנתיב הסופי בהודעת מיזוג/העברה
+                    // Try to find the final path in merge/transfer message
                 }
             }
 
@@ -254,14 +254,14 @@ public class YtDlpService : IDisposable
             {
                 try { process.Kill(); } catch { }
                 item.Status = DownloadStatus.Cancelled;
-                return (false, filePath, "ההורדה בוטלה");
+                return (false, filePath, "Download cancelled");
             }
 
             success = process.ExitCode == 0;
             if (!success)
             {
                 error = await process.StandardError.ReadToEndAsync(cts.Token);
-                if (string.IsNullOrWhiteSpace(error)) error = $"היישום סיים עם קוד שגיאה {process.ExitCode}";
+                if (string.IsNullOrWhiteSpace(error)) error = $"Application exited with error code {process.ExitCode}";
                 item.Status = DownloadStatus.Failed;
                 item.ErrorMessage = error;
             }
@@ -275,7 +275,7 @@ public class YtDlpService : IDisposable
         {
             try { process.Kill(); } catch { }
             item.Status = DownloadStatus.Cancelled;
-            return (false, filePath, "ההורדה בוטלה");
+            return (false, filePath, "Download cancelled");
         }
         catch (Exception ex)
         {
