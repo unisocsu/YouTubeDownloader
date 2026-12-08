@@ -55,7 +55,7 @@
           <Border x:Name="border" Background="{TemplateBinding Background}"
                   BorderBrush="{TemplateBinding BorderBrush}"
                   BorderThickness="{TemplateBinding BorderThickness}"
-                  CornerRadius="{StaticResource CornerRadius}">
+                  CornerRadius="8">
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Border>
           <ControlTemplate.Triggers>
@@ -103,7 +103,7 @@
           <Border x:Name="border" Background="{TemplateBinding Background}"
                   BorderBrush="{TemplateBinding BorderBrush}"
                   BorderThickness="{TemplateBinding BorderThickness}"
-                  CornerRadius="{StaticResource CornerRadius}">
+                  CornerRadius="8">
             <ScrollViewer x:Name="PART_ContentHost" Padding="{TemplateBinding Padding}" VerticalAlignment="Center" />
           </Border>
           <ControlTemplate.Triggers>
@@ -131,7 +131,7 @@
             <ToggleButton x:Name="toggleButton" Background="{TemplateBinding Background}"
                           BorderBrush="{TemplateBinding BorderBrush}"
                           BorderThickness="{TemplateBinding BorderThickness}"
-                          CornerRadius="{StaticResource CornerRadius}"
+                          CornerRadius="8"
                           IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
             <ContentPresenter x:Name="contentPresenter" Margin="10,0,30,0"
                               Content="{TemplateBinding SelectionBoxItem}"
@@ -141,7 +141,7 @@
             <Popup x:Name="PART_Popup" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}"
                    Placement="Bottom" PlacementTarget="{Binding ElementName=toggleButton}">
               <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderBrush}"
-                      BorderThickness="1" CornerRadius="{StaticResource CornerRadius}">
+                      BorderThickness="1" CornerRadius="8">
                 <ScrollViewer>
                   <StackPanel x:Name="PART_ItemsHost" IsItemsHost="True" />
                 </ScrollViewer>
@@ -247,7 +247,7 @@
     <Setter Property="Background" Value="{StaticResource Surface}" />
     <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="{StaticResource CornerRadius}" />
+    <Setter Property="CornerRadius" Value="8" />
     <Setter Property="Padding" Value="16" />
     <Setter Property="Margin" Value="0,0,0,12" />
   </Style>
