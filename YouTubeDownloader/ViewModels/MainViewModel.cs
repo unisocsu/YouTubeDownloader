@@ -185,7 +185,7 @@ public class MainViewModel : ViewModelBase
         {
             var ok = await _ytDlp.EnsureYtDlpAsync(new Progress<string>(s =>
             {
-                _uiContext.Post(s => StatusMessage = s, null!);
+                _uiContext.Post(s => StatusMessage = s as string ?? string.Empty, null!);
             }), _globalCts.Token);
 
             if (ok)
