@@ -50,26 +50,28 @@
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Template">
-      <ControlTemplate>
-        <Border x:Name="border" Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{StaticResource CornerRadius}">
-          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </Border>
-        <ControlTemplate.Triggers>
-          <Trigger Property="IsMouseOver" Value="True">
-            <Setter TargetName="border" Property="Background" Value="{StaticResource AccentHoverBrush}" />
-          </Trigger>
-          <Trigger Property="IsPressed" Value="True">
-            <Setter TargetName="border" Property="Opacity" Value="0.9" />
-          </Trigger>
-          <Trigger Property="IsEnabled" Value="False">
-            <Setter TargetName="border" Property="Background" Value="#4b4b4b" />
-            <Setter Property="Foreground" Value="#888888" />
-          </Trigger>
-        </ControlTemplate.Triggers>
-      </ControlTemplate>
+      <Setter.Value>
+        <ControlTemplate>
+          <Border x:Name="border" Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{StaticResource CornerRadius}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="border" Property="Background" Value="{StaticResource AccentHoverBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="border" Property="Opacity" Value="0.9" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="border" Property="Background" Value="#4b4b4b" />
+              <Setter Property="Foreground" Value="#888888" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
     </Setter>
   </Style>
 
@@ -96,19 +98,21 @@
     <Setter Property="Padding" Value="10,8" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="Template">
-      <ControlTemplate>
-        <Border x:Name="border" Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{StaticResource CornerRadius}">
-          <ScrollViewer x:Name="PART_ContentHost" Padding="{TemplateBinding Padding}" VerticalAlignment="Center" />
-        </Border>
-        <ControlTemplate.Triggers>
-          <Trigger Property="IsFocused" Value="True">
-            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-          </Trigger>
-        </ControlTemplate.Triggers>
-      </ControlTemplate>
+      <Setter.Value>
+        <ControlTemplate>
+          <Border x:Name="border" Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{StaticResource CornerRadius}">
+            <ScrollViewer x:Name="PART_ContentHost" Padding="{TemplateBinding Padding}" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsFocused" Value="True">
+              <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
     </Setter>
   </Style>
 
@@ -121,29 +125,31 @@
     <Setter Property="Padding" Value="8,4" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="Template">
-      <ControlTemplate>
-        <Grid>
-          <ToggleButton x:Name="toggleButton" Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{StaticResource CornerRadius}"
-                        IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
-          <ContentPresenter x:Name="contentPresenter" Margin="10,0,30,0"
-                            Content="{TemplateBinding SelectionBoxItem}"
-                            ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="Center" />
-          <Popup x:Name="PART_Popup" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}"
-                 Placement="Bottom" PlacementTarget="{Binding ElementName=toggleButton}">
-            <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderBrush}"
-                    BorderThickness="1" CornerRadius="{StaticResource CornerRadius}">
-              <ScrollViewer>
-                <StackPanel x:Name="PART_ItemsHost" IsItemsHost="True" />
-              </ScrollViewer>
-            </Border>
-          </Popup>
-        </Grid>
-      </ControlTemplate>
+      <Setter.Value>
+        <ControlTemplate>
+          <Grid>
+            <ToggleButton x:Name="toggleButton" Background="{TemplateBinding Background}"
+                          BorderBrush="{TemplateBinding BorderBrush}"
+                          BorderThickness="{TemplateBinding BorderThickness}"
+                          CornerRadius="{StaticResource CornerRadius}"
+                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+            <ContentPresenter x:Name="contentPresenter" Margin="10,0,30,0"
+                              Content="{TemplateBinding SelectionBoxItem}"
+                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="Center" />
+            <Popup x:Name="PART_Popup" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}"
+                   Placement="Bottom" PlacementTarget="{Binding ElementName=toggleButton}">
+              <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderBrush}"
+                      BorderThickness="1" CornerRadius="{StaticResource CornerRadius}">
+                <ScrollViewer>
+                  <StackPanel x:Name="PART_ItemsHost" IsItemsHost="True" />
+                </ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
     </Setter>
   </Style>
 
@@ -152,23 +158,25 @@
     <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="Template">
-      <ControlTemplate>
-        <StackPanel Orientation="Horizontal" Cursor="Hand">
-          <Border x:Name="checkBorder" Width="18" Height="18" Background="{StaticResource Surface}"
-                  BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
-                  CornerRadius="4" VerticalAlignment="Center" Margin="0,0,8,0" />
-          <ContentPresenter x:Name="content" VerticalAlignment="Center" />
-        </StackPanel>
-        <ControlTemplate.Triggers>
-          <Trigger Property="IsChecked" Value="True">
-            <Setter TargetName="checkBorder" Property="Background" Value="{StaticResource AccentBrush}" />
-            <Setter TargetName="checkBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-          </Trigger>
-          <Trigger Property="IsMouseOver" Value="True">
-            <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-          </Trigger>
-        </ControlTemplate.Triggers>
-      </ControlTemplate>
+      <Setter.Value>
+        <ControlTemplate>
+          <StackPanel Orientation="Horizontal" Cursor="Hand">
+            <Border x:Name="checkBorder" Width="18" Height="18" Background="{StaticResource Surface}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                    CornerRadius="4" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ContentPresenter x:Name="content" VerticalAlignment="Center" />
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="checkBorder" Property="Background" Value="{StaticResource AccentBrush}" />
+              <Setter TargetName="checkBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
     </Setter>
   </Style>
 
@@ -179,14 +187,16 @@
     <Setter Property="Height" Value="8" />
     <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
     <Setter Property="Template">
-      <ControlTemplate>
-        <Grid>
-          <Border Background="{TemplateBinding Background}" CornerRadius="4" />
-          <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="4" />
-          <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="4"
-                  HorizontalAlignment="Left" />
-        </Grid>
-      </ControlTemplate>
+      <Setter.Value>
+        <ControlTemplate>
+          <Grid>
+            <Border Background="{TemplateBinding Background}" CornerRadius="4" />
+            <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="4" />
+            <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="4"
+                    HorizontalAlignment="Left" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
     </Setter>
   </Style>
 
@@ -221,12 +231,14 @@
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="6,4" />
     <Setter Property="Template">
-      <ControlTemplate>
-        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}">
-          <ContentPresenter VerticalAlignment="Center" />
-        </Border>
-      </ControlTemplate>
+      <Setter.Value>
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}">
+            <ContentPresenter VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
     </Setter>
   </Style>
 
