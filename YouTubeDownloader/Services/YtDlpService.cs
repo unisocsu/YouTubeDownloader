@@ -185,7 +185,7 @@ public class YtDlpService : IDisposable
             {
                 "MKV" => "mkv",
                 "WebM" => "webm",
-                => "mp4"
+                _ => "mp4"
             };
             args.AddRange(new[] { "--merge-output-format", mergeFormat });
         }

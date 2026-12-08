@@ -6,8 +6,8 @@ using System.Text.RegularExpressions;
 namespace YouTubeDownloader.Services;
 
 /// <summary>
-מטפל בייבוא קוקיז מקובץ מסוג Netscape (cookies.txt) או מדפדפן מותקן.
-yt-dlp תומך ישירות בפורמט זה ובמשיכת קוקיז מכרום, אדג' ופיירפוקס.
+מטפל בייבוא קוקיז מקובץ מסוג Netscape או מדפדפן מותקן.
+yt-dlp תומך בפורמט זה ובמשיכת קוקיז מכרום, אדג' ופיירפוקס.
 /// </summary>
 public class CookieService
 {
@@ -77,7 +77,6 @@ public class CookieService
     {
         var result = new List<string>();
 
-        // בדיקת קיום פרופיל של הדפדפן בתיקיית המשתמש המקומית והנדידה
         var localApp = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         var roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
 
@@ -128,7 +127,7 @@ public class CookieService
     }
 
     /// <summary>
-    בודק האם מחרוזת נראית כקובץ cookies.txt תקין (ולידציה קלה).
+    בודק האם מחרוזת נראית כקובץ cookies.txt תקין.
     /// </summary>
     public static bool LooksLikeCookieFile(string path)
     {
