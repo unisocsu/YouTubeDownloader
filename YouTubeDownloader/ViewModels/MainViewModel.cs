@@ -15,10 +15,6 @@ using YouTubeDownloader.Services;
 
 namespace YouTubeDownloader.ViewModels;
 
-/// <summary>
-Main view model of the application. Manages shared state across all screens,
-the downloads list, persistent history, and download commands.
-/// </summary>
 public class MainViewModel : ViewModelBase
 {
     private readonly YtDlpService _ytDlp;
@@ -26,7 +22,6 @@ public class MainViewModel : ViewModelBase
     private readonly SynchronizationContext _uiContext;
     private readonly CancellationTokenSource _globalCts = new();
 
-    // Path to persistent download history file
     private readonly string _historyFilePath;
 
     public MainViewModel()
@@ -41,7 +36,6 @@ public class MainViewModel : ViewModelBase
         Directory.CreateDirectory(appData);
         _historyFilePath = Path.Combine(appData, "download_history.json");
 
-        // Download quality options
         FormatOptions = new List<FormatOption>
         {
             new("Best quality (up to 1080p)", "bestvideo[height<=1080]+bestaudio/best[height<=1080]/best", false),
@@ -51,14 +45,11 @@ public class MainViewModel : ViewModelBase
         };
         SelectedFormat = FormatOptions[0];
 
-        // Output file format
         OutputFormats = new List<string> { "MP4", "MKV", "WebM", "MP3 (Audio)" };
         SelectedOutputFormat = OutputFormats[0];
 
-        // Default download path
         DownloadPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "YouTubeDownloader");
 
-        // Commands
         BrowseFolderCommand = new RelayCommand(_ => BrowseFolder());
         ImportCookiesFileCommand = new RelayCommand(_ => ImportCookiesFile());
         ClearCookiesCommand = new RelayCommand(_ => ClearCookies());
@@ -71,11 +62,8 @@ public class MainViewModel : ViewModelBase
         OpenHistoryFolderCommand = new RelayCommand(_ => OpenHistoryFolder());
         ClearHistoryCommand = new RelayCommand(_ => ClearHistory(), _ => DownloadHistory.Count > 0);
 
-        // Load persistent history if it exists
         LoadHistory();
     }
-
-    // ==================== General state ====================
 
     private string _url = string.Empty;
     public string Url
@@ -84,9 +72,6 @@ public class MainViewModel : ViewModelBase
         set => SetProperty(ref _url, value);
     }
 
-    /// <summary>
-    Multiple URLs, each on a separate line (for bulk download at once).
-    /// </summary>
     private string _urls = string.Empty;
     public string Urls
     {
@@ -151,8 +136,6 @@ public class MainViewModel : ViewModelBase
     public ObservableCollection<DownloadItem> DownloadHistory { get; } = new();
     public ObservableCollection<string> LogEntries { get; } = new();
 
-    // ==================== Cookies ====================
-
     private string _selectedBrowser = string.Empty;
     public string SelectedBrowser
     {
@@ -194,8 +177,6 @@ public class MainViewModel : ViewModelBase
     public ICommand OpenHistoryFolderCommand { get; }
     public ICommand ClearHistoryCommand { get; }
 
-    // ==================== Initialization ====================
-
     public async Task EnsureYtDlpAsync()
     {
         IsBusy = true;
@@ -235,8 +216,6 @@ public class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(AvailableBrowsers));
         OnPropertyChanged(nameof(CookieStatusText));
     }
-
-    // ==================== UI Helpers ====================
 
     private void BrowseFolder()
     {
@@ -351,8 +330,6 @@ public class MainViewModel : ViewModelBase
         }
     }
 
-    // ==================== Persistent download history ====================
-
     private void LoadHistory()
     {
         try
@@ -385,7 +362,6 @@ public class MainViewModel : ViewModelBase
 
     private void AddToHistory(DownloadItem item)
     {
-        // Add a copy to history with current state
         var historyItem = new DownloadItem(item.Id, item.Title, item.Url, _ytDlp, _ => { })
         {
             Format = item.Format,
@@ -411,11 +387,8 @@ public class MainViewModel : ViewModelBase
         ClearHistoryCommand.RaiseCanExecuteChanged();
     }
 
-    // ==================== Downloads ====================
-
     private async Task StartDownloadAsync(string tab)
     {
-        // Collect URLs from multi-line Urls field or single Url field
         var urlList = new List<string>();
 
         if (!string.IsNullOrWhiteSpace(Urls))
@@ -461,7 +434,6 @@ public class MainViewModel : ViewModelBase
             {
                 item.Status = DownloadStatus.Preparing;
 
-                // If single video - try to fetch real title
                 string title = "YouTube video";
                 if (tab == "video")
                 {
@@ -500,7 +472,6 @@ public class MainViewModel : ViewModelBase
                     Log($"Failed: {item.Title} - {error}");
                 }
 
-                // Add to persistent history after each download
                 AddToHistory(item);
             }
             catch (OperationCanceledException)
@@ -558,9 +529,6 @@ public class MainViewModel : ViewModelBase
     }
 }
 
-/// <summary>
-Download quality option shown in the UI selection list.
-/// </summary>
 public class FormatOption
 {
     public FormatOption(string name, string formatSelector, bool audioOnly)

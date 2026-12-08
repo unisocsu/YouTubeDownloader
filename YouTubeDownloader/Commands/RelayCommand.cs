@@ -3,10 +3,6 @@ using System.Windows.Input;
 
 namespace YouTubeDownloader.Commands;
 
-/// <summary>
-Simple implementation of ICommand that connects an action to a delegate.
-Commonly used in MVVM pattern without external libraries.
-/// </summary>
 public class RelayCommand : ICommand
 {
     private readonly Action<object?> _execute;

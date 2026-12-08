@@ -7,10 +7,6 @@ using System.Runtime.CompilerServices;
 
 namespace YouTubeDownloader;
 
-/// <summary>
-Base class for all ViewModels in the application.
-Implements INotifyPropertyChanged for automatic UI updates.
-/// </summary>
 public abstract class ViewModelBase : INotifyPropertyChanged, IDisposable
 {
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -44,9 +40,6 @@ public abstract class ViewModelBase : INotifyPropertyChanged, IDisposable
     }
 }
 
-/// <summary>
-Helper to add a range of items to an observable collection (useful for quickly creating lists).
-/// </summary>
 public static class ObservableCollectionExtensions
 {
     public static void AddRange<T>(this ObservableCollection<T> collection, IEnumerable<T> items)

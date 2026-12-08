@@ -4,9 +4,6 @@ using System.Windows.Data;
 
 namespace YouTubeDownloader.Converters;
 
-/// <summary>
-Inverts a boolean: true becomes false and vice versa. Useful for buttons that need to be disabled under load.
-/// </summary>
 public class InverseBooleanConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

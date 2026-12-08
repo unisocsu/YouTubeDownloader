@@ -5,10 +5,6 @@ using System.Text.RegularExpressions;
 
 namespace YouTubeDownloader.Services;
 
-/// <summary>
-Handles cookie import from Netscape format files or installed browsers.
-yt-dlp supports this format and can extract cookies from Chrome, Edge, and Firefox.
-/// </summary>
 public class CookieService
 {
     private readonly string _appDataDir;
@@ -26,9 +22,6 @@ public class CookieService
     public string CookiesFilePath => _cookiesFilePath;
     public bool HasCookies => File.Exists(_cookiesFilePath) && new FileInfo(_cookiesFilePath).Length > 0;
 
-    /// <summary>
-    Imports cookies.txt file with basic NetScape format validation.
-    /// </summary>
     public (bool Success, string Message) ImportFromFile(string sourceFilePath)
     {
         if (!File.Exists(sourceFilePath))
@@ -58,21 +51,15 @@ public class CookieService
         }
     }
 
-    /// <summary>
-    Deletes the stored cookie file.
-    /// </summary>
     public void Clear()
     {
         try
         {
             if (File.Exists(_cookiesFilePath)) File.Delete(_cookiesFilePath);
         }
-        catch { /* Ignore deletion error */ }
+        catch { }
     }
 
-    /// <summary>
-    Returns a list of browsers that yt-dlp can extract cookies from and are installed on the system.
-    /// </summary>
     public List<string> DetectAvailableBrowsers()
     {
         var result = new List<string>();
@@ -115,10 +102,6 @@ public class CookieService
         return result;
     }
 
-    /// <summary>
-    Generates the string to pass to yt-dlp for importing from browser.
-    /// Returns empty if no browser or file is selected.
-    /// </summary>
     public string GetYtDlpCookieArg(string? selectedBrowser, bool useCookieFile)
     {
         if (useCookieFile && HasCookies) return _cookiesFilePath;
@@ -126,9 +109,6 @@ public class CookieService
         return string.Empty;
     }
 
-    /// <summary>
-    Checks if a string looks like a valid cookies.txt file.
-    /// </summary>
     public static bool LooksLikeCookieFile(string path)
     {
         if (!File.Exists(path)) return false;

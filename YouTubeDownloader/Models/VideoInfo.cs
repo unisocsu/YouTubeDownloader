@@ -3,9 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace YouTubeDownloader.Models;
 
-/// <summary>
-Information about a single video returned by yt-dlp in JSON format.
-/// </summary>
 public class VideoInfo
 {
     [JsonPropertyName("id")]
@@ -49,9 +46,6 @@ public class VideoInfo
     }
 }
 
-/// <summary>
-An item in a flat playlist or channel download list (--flat-playlist mode).
-/// </summary>
 public class PlaylistEntry
 {
     [JsonPropertyName("id")]

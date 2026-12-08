@@ -5,9 +5,6 @@ using System.Windows.Data;
 
 namespace YouTubeDownloader.Converters;
 
-/// <summary>
-Converts boolean to Visibility with support for 'inverse' parameter to flip visibility.
-/// </summary>
 public class BoolToVisibilityConverterEx : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

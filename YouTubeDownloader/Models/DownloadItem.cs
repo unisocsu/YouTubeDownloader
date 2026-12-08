@@ -4,22 +4,16 @@ using YouTubeDownloader.Services;
 
 namespace YouTubeDownloader.Models;
 
-/// <summary>
-Possible status of a download item.
-/// </summary>
 public enum DownloadStatus
 {
-    Queued,      // Waiting in queue
-    Preparing,   // Preparing download (fetching info)
-    Downloading, // Currently downloading
-    Completed,   // Completed successfully
-    Failed,      // Failed
-    Cancelled    // Cancelled by user
+    Queued,
+    Preparing,
+    Downloading,
+    Completed,
+    Failed,
+    Cancelled
 }
 
-/// <summary>
-A single item in the active downloads list or history.
-/// </summary>
 public class DownloadItem : ViewModelBase
 {
     private readonly YtDlpService _ytDlp;

@@ -11,13 +11,6 @@ using YouTubeDownloader.Models;
 
 namespace YouTubeDownloader.Services;
 
-/// <summary>
-Wraps the yt-dlp command line tool:
-Downloads the executable on first run,
-Retrieves video information,
-Lists playlist/channel items,
-Performs download with real-time progress reporting.
-/// </summary>
 public class YtDlpService : IDisposable
 {
     private static readonly Regex PercentRegex = new(@"\[download\]\s*(?<pct>\d+(?:\.\d+)?)%", RegexOptions.Compiled);
@@ -42,9 +35,6 @@ public class YtDlpService : IDisposable
     public bool IsYtDlpAvailable => File.Exists(_ytDlpPath);
     public int ActiveDownloads => _activeProcesses.Count;
 
-    /// <summary>
-    Downloads yt-dlp.exe from GitHub if it does not already exist locally.
-    /// </summary>
     public async Task<bool> EnsureYtDlpAsync(IProgress<string>? status = null, CancellationToken ct = default)
     {
         try
@@ -72,9 +62,6 @@ public class YtDlpService : IDisposable
         }
     }
 
-    /// <summary>
-    Runs yt-dlp and returns standard output as a string.
-    /// </summary>
     private async Task<string> RunAndCaptureAsync(IEnumerable<string> arguments, CancellationToken ct = default)
     {
         var psi = new ProcessStartInfo
@@ -95,9 +82,6 @@ public class YtDlpService : IDisposable
         return output;
     }
 
-    /// <summary>
-    Retrieves information about a single video in JSON format via --dump-json.
-    /// </summary>
     public async Task<VideoInfo?> GetVideoInfoAsync(string url, string? cookieArg = null, CancellationToken ct = default)
     {
         var args = new List<string> { "--dump-json", "--no-playlist" };
@@ -117,9 +101,6 @@ public class YtDlpService : IDisposable
         }
     }
 
-    /// <summary>
-    Returns a flat list of items from a playlist or channel via --flat-playlist.
-    /// </summary>
     public async Task<List<PlaylistEntry>> ListPlaylistAsync(string url, string? cookieArg = null, CancellationToken ct = default)
     {
         var args = new List<string> { "--dump-json", "--flat-playlist", "--no-warnings" };
@@ -144,16 +125,12 @@ public class YtDlpService : IDisposable
             }
             catch
             {
-                // Invalid lines are ignored
             }
         }
 
         return entries;
     }
 
-    /// <summary>
-    Performs download of video/playlist with progress reporting per item.
-    /// </summary>
     public async Task<(bool Success, string FilePath, string Error)> DownloadAsync(
         string url,
         string outputDir,
@@ -244,7 +221,6 @@ public class YtDlpService : IDisposable
 
                 if (line.Contains("[ffmpeg]") || line.Contains("has already been downloaded"))
                 {
-                    // Try to find the final path in merge/transfer message
                 }
             }
 
