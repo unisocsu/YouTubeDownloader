@@ -51,7 +51,7 @@ public class YtDlpService : IDisposable
             response.EnsureSuccessStatusCode();
 
             using var fs = File.Create(_ytDlpPath);
-            await response.Content.CopyToAsync(fs, 81920, ct);
+            await response.Content.CopyToAsync(fs, ct);
 
             status?.Report("The yt-dlp engine downloaded successfully.");
             return true;

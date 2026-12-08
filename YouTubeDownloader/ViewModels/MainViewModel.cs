@@ -185,7 +185,7 @@ public class MainViewModel : ViewModelBase
         {
             var ok = await _ytDlp.EnsureYtDlpAsync(new Progress<string>(s =>
             {
-                _uiContext.Post(s => StatusMessage = s, null);
+                _uiContext.Post(s => StatusMessage = s, null!);
             }), _globalCts.Token);
 
             if (ok)
@@ -322,7 +322,7 @@ public class MainViewModel : ViewModelBase
         {
             var dir = Path.GetDirectoryName(_historyFilePath);
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
-            System.Diagnostics.Process.Start("explorer.exe", dir);
+            if (dir != null) System.Diagnostics.Process.Start("explorer.exe", dir);
         }
         catch (Exception ex)
         {
