@@ -6,8 +6,8 @@ using System.Text.RegularExpressions;
 namespace YouTubeDownloader.Services;
 
 /// <summary>
-•_מטפל בייבוא קוקיז מקובץ מסוג Netscape (cookies.txt) או מדפדפן מותקן.
-•_yt-dlp תומך ישירות בפורמט זה ובמשיכת קוקיז מכרום, אדג' ופיירפוקס.
+_ מטפל בייבוא קוקיז מקובץ מסוג Netscape (cookies.txt) או מדפדפן מותקן.
+_ yt-dlp תומך ישירות בפורמט זה ובמשיכת קוקיז מכרום, אדג' ופיירפוקס.
 /// </summary>
 public class CookieService
 {
@@ -27,7 +27,7 @@ public class CookieService
     public bool HasCookies => File.Exists(_cookiesFilePath) && new FileInfo(_cookiesFilePath).Length > 0;
 
     /// <summary>
-    •_מייבא קובץ cookies.txt לאחר ולידציה בסיסית של פורמט NetScape.
+    _ מייבא קובץ cookies.txt לאחר ולידציה בסיסית של פורמט NetScape.
     /// </summary>
     public (bool Success, string Message) ImportFromFile(string sourceFilePath)
     {
@@ -59,7 +59,7 @@ public class CookieService
     }
 
     /// <summary>
-    •_מוחק את קובץ הקוקיז המאוחסן.
+    _ מוחק את קובץ הקוקיז המאוחסן.
     /// </summary>
     public void Clear()
     {
@@ -71,7 +71,7 @@ public class CookieService
     }
 
     /// <summary>
-    •_מחזיר רשימת דפדפנים ש־yt-dlp יכול לשלוף מהם קוקיז ואשר מותקנים במערכת.
+    _ מחזיר רשימת דפדפנים ש־yt-dlp יכול לשלוף מהם קוקיז ואשר מותקנים במערכת.
     /// </summary>
     public List<string> DetectAvailableBrowsers()
     {
@@ -117,7 +117,7 @@ public class CookieService
     }
 
     /// <summary>
-    •_מייצר את המחרוזת שיש להעביר ל־yt-dlp עבור ייבוא מדפדפן.
+    _ מייצר את המחרוזת שיש להעביר ל־yt-dlp עבור ייבוא מדפדפן.
     /// מותיר ריק אם לא נבחר דפדפן או קובץ.
     /// </summary>
     public string GetYtDlpCookieArg(string? selectedBrowser, bool useCookieFile)
@@ -128,7 +128,7 @@ public class CookieService
     }
 
     /// <summary>
-    •_בודק האם מחרוזת נראית כקובץ cookies.txt תקין (ולידציה קלה).
+    _ בודק האם מחרוזת נראית כקובץ cookies.txt תקין (ולידציה קלה).
     /// </summary>
     public static bool LooksLikeCookieFile(string path)
     {

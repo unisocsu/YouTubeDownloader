@@ -16,8 +16,8 @@ using YouTubeDownloader.Services;
 namespace YouTubeDownloader.ViewModels;
 
 /// <summary>
-•_מודל הצמה הראשי של התוכנה. מנהל את המצב המשותף לכל המסכים,
-•_את רשימת ההורדות, את ההיסטוריה הקבועה ואת הפקודות לביצוע הורדות.
+_ מודל הצמה הראשי של התוכנה. מנהל את המצב המשותף לכל המסכים,
+_ את רשימת ההורדות, את ההיסטוריה הקבועה ואת הפקודות לביצוע הורדות.
 /// </summary>
 public class MainViewModel : ViewModelBase
 {
@@ -85,7 +85,7 @@ public class MainViewModel : ViewModelBase
     }
 
     /// <summary>
-    •_מספר קישורים, כל אחד בשורה נפרדת (להורדה מרובה בבת אחת).
+    _ מספר קישורים, כל אחד בשורה נפרדת (להורדה מרובה בבת אחת).
     /// </summary>
     private string _urls = string.Empty;
     public string Urls
@@ -559,7 +559,7 @@ public class MainViewModel : ViewModelBase
 }
 
 /// <summary>
-•_אפשרות איכות להורדה שמוצגת ברשימה הנבחרת בממשק.
+_ אפשרות איכות להורדה שמוצגת ברשימה הנבחרת בממשק.
 /// </summary>
 public class FormatOption
 {

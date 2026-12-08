@@ -6,7 +6,7 @@ using System.Windows.Data;
 namespace YouTubeDownloader.Converters;
 
 /// <summary>
-•_ממיר בוליאני לנראות עם תמיכה במפר 'inverse' להפוך את ההצגה.
+_ ממיר בוליאני לנראות עם תמיכה במפר 'inverse' להפוך את ההצגה.
 /// </summary>
 public class BoolToVisibilityConverterEx : IValueConverter
 {
