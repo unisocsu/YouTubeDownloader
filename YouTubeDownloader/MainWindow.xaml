@@ -1,0 +1,386 @@
+<Window x:Class="YouTubeDownloader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/microsoft.com/2006/xaml"
+        xmlns:local="clr-namespace:YouTubeDownloader"
+        mc:Ignorable="d"
+        Title="YouTube Downloader — הורדת וידאו, פלייליסטים וערוצים"
+        Height="850" Width="1200"
+        MinHeight="700" MinWidth="950"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded"
+        Style="{StaticResource WindowBaseStyle}"
+        FlowDirection="RightToLeft">
+
+    <Window.Resources>
+        <Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0,0,0,2" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6,6,0,0"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter x:Name="content" ContentSource="Header"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Surface}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#333333" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TabPanel">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+    </Window.Resources>
+
+    <Grid FlowDirection="RightToLeft">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ==================== כותרת עליונה ==================== -->
+        <Border Grid.Row="0" Background="{StaticResource SidebarColor}" Padding="20,16" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="▶ YouTube Downloader" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Margin="0,0,12,0" />
+                <TextBlock Text="הורדת וידאו, פלייליסטים וערוצים מיוטיוב" FontSize="13" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0">
+                    <TextBlock Text="מצב:" FontSize="12" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== לשוניות ראשיות ==================== -->
+        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}" Margin="0">
+
+            <!-- וידאו בודד -->
+            <TabItem Header="הורדת וידאו">
+                <Border Style="{StaticResource CardPanel}" Padding="24">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="הורדת סרטון בודד מיוטיוב" />
+
+                        <TextBlock Text="קישור לסרטון (אפשר מספר קישורים, כל אחד בשורה נפרדת):" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,6,4" />
+                        <TextBox Text="{Binding Urls, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"
+                                 Height="120" FlowDirection="LeftToRight"
+                                 AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                 ToolTip="הדבק כאן קישור אחד או יותר מיוטיוב, כל קישור בשורה נפרדת" />
+
+                        <DockPanel LastChildFill="True" Margin="0,14,0,4">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Text="פורמט קובץ:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <ComboBox ItemsSource="{Binding OutputFormats}" SelectedItem="{Binding SelectedOutputFormat}"
+                                          Style="{StaticResource ModernComboBox}" Width="120" />
+                            </StackPanel>
+                            <TextBlock Text="איכות ופורמט הורדה:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox ItemsSource="{Binding FormatOptions}" SelectedItem="{Binding SelectedFormat}"
+                                      DisplayMemberPath="Name" Style="{StaticResource ModernComboBox}"
+                                      Height="{StaticResource ControlHeight}" />
+                        </DockPanel>
+
+                        <CheckBox Content="שמע בלבד (הורדה כ־MP3)" IsChecked="{Binding AudioOnly}"
+                                  Style="{StaticResource ModernCheckBox}" Margin="0,10,0,0" />
+
+                        <TextBlock Text="תיקיית יעד להורדה:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,14,6,4" />
+                        <DockPanel LastChildFill="True" Margin="0,0,0,4">
+                            <Button Content="עיון..." DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding BrowseFolderCommand}" Width="90" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                            <TextBox Text="{Binding DownloadPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"
+                                     IsReadOnly="True" FlowDirection="LeftToRight" />
+                        </DockPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,4">
+                            <TextBlock Text="קוקיז:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <CheckBox Content="השתמש בקובץ cookies.txt" IsChecked="{Binding UseCookieFile}"
+                                      Style="{StaticResource ModernCheckBox}" Margin="0,0,10,0" VerticalAlignment="Center" />
+                            <ComboBox ItemsSource="{Binding AvailableBrowsers}" SelectedItem="{Binding SelectedBrowser}"
+                                      Style="{StaticResource ModernComboBox}" Width="150" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,10">
+                            <Button Content="ייבוא קובץ" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding ImportCookiesFileCommand}" Width="100" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                            <TextBlock Text="{Binding CookieStatusText}" FontSize="12" Foreground="{StaticResource TextMuted}"
+                                       VerticalAlignment="Center" />
+                        </DockPanel>
+
+                        <Button Content="התחל הורדה" Style="{StaticResource PrimaryButton}"
+                                Command="{Binding StartDownloadCommand}" CommandParameter="video"
+                                Height="44" Margin="0,4,0,0"
+                                IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
+
+                        <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,10,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- פלייליסט -->
+            <TabItem Header="פלייליסט">
+                <Border Style="{StaticResource CardPanel}" Padding="24">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="הורדת פלייליסט מיוטיוב" />
+                        <TextBlock Text="הזן קישור לפלייליסט. התוכנה תוריד את כל הסרטונים בפלייליסט."
+                                   FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                        <TextBlock Text="קישור לפלייליסט:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,6,4" />
+                        <TextBox Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"
+                                 Height="{StaticResource ControlHeight}" FlowDirection="LeftToRight" />
+
+                        <DockPanel LastChildFill="True" Margin="0,14,0,4">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Text="פורמט קובץ:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <ComboBox ItemsSource="{Binding OutputFormats}" SelectedItem="{Binding SelectedOutputFormat}"
+                                          Style="{StaticResource ModernComboBox}" Width="120" />
+                            </StackPanel>
+                            <TextBlock Text="איכות ופורמט הורדה:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox ItemsSource="{Binding FormatOptions}" SelectedItem="{Binding SelectedFormat}"
+                                      DisplayMemberPath="Name" Style="{StaticResource ModernComboBox}"
+                                      Height="{StaticResource ControlHeight}" />
+                        </DockPanel>
+
+                        <CheckBox Content="שמע בלבד (MP3)" IsChecked="{Binding AudioOnly}"
+                                  Style="{StaticResource ModernCheckBox}" Margin="0,10,0,0" />
+
+                        <TextBlock Text="תיקיית יעד להורדה:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,14,6,4" />
+                        <DockPanel LastChildFill="True" Margin="0,0,0,4">
+                            <Button Content="עיון..." DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding BrowseFolderCommand}" Width="90" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                            <TextBox Text="{Binding DownloadPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"
+                                     IsReadOnly="True" FlowDirection="LeftToRight" />
+                        </DockPanel>
+
+                        <Button Content="התחל הורדת פלייליסט" Style="{StaticResource PrimaryButton}"
+                                Command="{Binding StartDownloadCommand}" CommandParameter="playlist"
+                                Height="44" Margin="0,14,0,0" />
+
+                        <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,10,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- ערוץ -->
+            <TabItem Header="ערוץ">
+                <Border Style="{StaticResource CardPanel}" Padding="24">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="הורדת ערוץ מיוטיוב" />
+                        <TextBlock Text="הזן קישור לערוץ יוטיוב. התוכנה תוריד את הסרטונים בערוץ."
+                                   FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                        <TextBlock Text="קישור לערוץ:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,6,4" />
+                        <TextBox Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"
+                                 Height="{StaticResource ControlHeight}" FlowDirection="LeftToRight" />
+
+                        <DockPanel LastChildFill="True" Margin="0,14,0,4">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Text="פורמט קובץ:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <ComboBox ItemsSource="{Binding OutputFormats}" SelectedItem="{Binding SelectedOutputFormat}"
+                                          Style="{StaticResource ModernComboBox}" Width="120" />
+                            </StackPanel>
+                            <TextBlock Text="איכות ופורמט הורדה:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox ItemsSource="{Binding FormatOptions}" SelectedItem="{Binding SelectedFormat}"
+                                      DisplayMemberPath="Name" Style="{StaticResource ModernComboBox}"
+                                      Height="{StaticResource ControlHeight}" />
+                        </DockPanel>
+
+                        <CheckBox Content="שמע בלבד (MP3)" IsChecked="{Binding AudioOnly}"
+                                  Style="{StaticResource ModernCheckBox}" Margin="0,10,0,0" />
+
+                        <TextBlock Text="תיקיית יעד להורדה:" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,14,6,4" />
+                        <DockPanel LastChildFill="True" Margin="0,0,0,4">
+                            <Button Content="עיון..." DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding BrowseFolderCommand}" Width="90" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                            <TextBox Text="{Binding DownloadPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"
+                                     IsReadOnly="True" FlowDirection="LeftToRight" />
+                        </DockPanel>
+
+                        <Button Content="התחל הורדת ערוץ" Style="{StaticResource PrimaryButton}"
+                                Command="{Binding StartDownloadCommand}" CommandParameter="channel"
+                                Height="44" Margin="0,14,0,0" />
+
+                        <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,10,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- קוקיז -->
+            <TabItem Header="ייבוא קוקיז">
+                <Border Style="{StaticResource CardPanel}" Padding="24">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="ייבוא קוקיז (Cookies)" />
+                        <TextBlock Text="חלק מהסרטונים ביוטיוב דורשים התחברות. ייבוא קוקיז מאפשר להוריד גם סרטונים מוגבלים."
+                                   FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+                        <TextBlock Text="אפשרות א׳ — קובץ cookies.txt בפורמט NetScape:" FontSize="12.5"
+                                   Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6" />
+                        <DockPanel LastChildFill="True" Margin="0,0,0,12">
+                            <Button Content="בחר קובץ וייבא" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding ImportCookiesFileCommand}" Width="130" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                            <TextBlock Text="{Binding CookieStatusText}" FontSize="12" Foreground="{StaticResource TextMuted}"
+                                       VerticalAlignment="Center" />
+                        </DockPanel>
+                        <Button Content="נקה קוקיז מאוחסנים" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ClearCookiesCommand}" Width="150" Height="{StaticResource ControlHeight}" Margin="0,0,0,20" />
+
+                        <TextBlock Text="אפשרות ב׳ — ייבוא ישירות מדפדפן מותקן:" FontSize="12.5"
+                                   Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6" />
+                        <DockPanel LastChildFill="True" Margin="0,0,0,12">
+                            <Button Content="בדוק קוקיז" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding TestCookiesCommand}" Width="110" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                            <ComboBox ItemsSource="{Binding AvailableBrowsers}" SelectedItem="{Binding SelectedBrowser}"
+                                      Style="{StaticResource ModernComboBox}" VerticalAlignment="Center" />
+                        </DockPanel>
+
+                        <Border Background="#2d2d2d" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                CornerRadius="{StaticResource CornerRadius}" Padding="12" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Text="איך מייצאים קוקיז?" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
+                                <TextBlock Text="1. התקן הרחבה לדפדפן מייצאת קוקיז (לדוגמה 'cookies.txt')." FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                                <TextBlock Text="2. ייצא את הקובץ מתוך יוטיוב לאחר התחברות לחשבון." FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                                <TextBlock Text="3. ייבא את הקובץ כאן באמצעות כפתור 'בחר קובץ וייבא'." FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                                <TextBlock Text="לחלופין, בחר בדפדפן שבו אתה מחובר והקיש 'בדוק קוקיז'." FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- הורדות פעילות -->
+            <TabItem Header="הורדות פעילות">
+                <Border Style="{StaticResource CardPanel}" Padding="24">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="רשימת ההורדות" />
+
+                        <DockPanel LastChildFill="True" Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <Button Content="ביטול הכל" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding CancelAllCommand}" Width="100" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                                <Button Content="נקה הושלמו" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding ClearCompletedCommand}" Width="110" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                                <Button Content="פתח תיקיית הורדות" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding OpenDownloadFolderCommand}" Width="120" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+                        </DockPanel>
+
+                        <DataGrid ItemsSource="{Binding Downloads}" Style="{StaticResource ModernDataGrid}"
+                                  AutoGenerateColumns="False" HeadersVisibility="Column"
+                                  RowHeight="46" ColumnHeaderStyle="{StaticResource DataGridColumnHeader}"
+                                  CellStyle="{StaticResource DataGridCell}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="כותרת" Binding="{Binding Title}" Width="3*" />
+                                <DataGridTextColumn Header="פורמט" Binding="{Binding Format}" Width="0.8*" />
+                                <DataGridTextColumn Header="סטטוס" Binding="{Binding StatusText}" Width="1*" />
+                                <DataGridTemplateColumn Header="התקדמות" Width="1.5*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Vertical">
+                                                <ProgressBar Style="{StaticResource ModernProgressBar}" Value="{Binding Progress}" />
+                                                <TextBlock Text="{Binding Progress, StringFormat=\{0:p0\}}" FontSize="11"
+                                                           Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="מהירות" Binding="{Binding SpeedText}" Width="1*" />
+                                <DataGridTextColumn Header="זמן משוער" Binding="{Binding EtaText}" Width="1*" />
+                                <DataGridTemplateColumn Header="פעולה" Width="1.2*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="ביטול" Command="{Binding CancelCommand}"
+                                                    Style="{StaticResource SecondaryButton}" Width="70" Height="30"
+                                                    FontSize="11" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock Text="אין הורדות ברשימה כרגע." FontSize="12" Foreground="{StaticResource TextMuted}"
+                                   Margin="0,8,0,0" Visibility="{Binding Downloads.Count, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=inverse}" />
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- היסטוריית הורדות קבועה -->
+            <TabItem Header="היסטוריית הורדות">
+                <Border Style="{StaticResource CardPanel}" Padding="24">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="היסטוריית הורדות קבועה" />
+                        <TextBlock Text="כל הורדה שמסתיימת נשמרת אוטומטית וניתן לצפות בה מאוחר יותר."
+                                   FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                        <DockPanel LastChildFill="True" Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <Button Content="נקה הכל" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding ClearHistoryCommand}" Width="90" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                                <Button Content="פתח תיקיית קובץ" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding OpenHistoryFolderCommand}" Width="120" Height="{StaticResource ControlHeight}" Margin="8,0,0,0" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding DownloadHistory.Count, StringFormat=סך הכל פריטים בהיסטוריה: \{0\}}" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+                        </DockPanel>
+
+                        <DataGrid ItemsSource="{Binding DownloadHistory}" Style="{StaticResource ModernDataGrid}"
+                                  AutoGenerateColumns="False" HeadersVisibility="Column"
+                                  CanUserAddRows="False" CanUserDeleteRows="False"
+                                  RowHeight="44" ColumnHeaderStyle="{StaticResource DataGridColumnHeader}"
+                                  CellStyle="{StaticResource DataGridCell}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="כותרת" Binding="{Binding Title}" Width="3*" />
+                                <DataGridTextColumn Header="קישור" Binding="{Binding Url}" Width="2*" />
+                                <DataGridTextColumn Header="פורמט" Binding="{Binding Format}" Width="0.8*" />
+                                <DataGridTextColumn Header="תאריך" Binding="{Binding CreatedAt, StringFormat=\{0:dd/MM/yyyy HH:mm\}}" Width="1.5*" />
+                                <DataGridTextColumn Header="סטטוס" Binding="{Binding StatusText}" Width="1*" />
+                                <DataGridTextColumn Header="נתיב קובץ" Binding="{Binding FilePath}" Width="2*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock Text="אין פריטים בהיסטוריה עדיין." FontSize="12" Foreground="{StaticResource TextMuted}"
+                                   Margin="0,8,0,0" Visibility="{Binding DownloadHistory.Count, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=inverse}" />
+                    </StackPanel>
+                </Border>
+            </TabItem>
+        </TabControl>
+
+        <!-- ==================== מפעיל יומן ==================== -->
+        <ToggleButton Grid.Row="2" Content="הצג/הסתר יומן פעילות" IsChecked="{Binding IsLogExpanded, Mode=TwoWay}"
+                      Style="{StaticResource SecondaryButton}" Height="{StaticResource ControlHeight}"
+                      HorizontalAlignment="Right" Margin="0,8,0,0" />
+
+        <!-- ==================== יומן פעילות ==================== -->
+        <Border Grid.Row="3" Background="{StaticResource SidebarColor}" BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Visibility="{Binding IsLogExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="יומן פעילות" FontSize="12" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextSecondary}" Padding="12,8" />
+                <ListBox ItemsSource="{Binding LogEntries}" Background="Transparent" BorderThickness="0"
+                         Foreground="{StaticResource TextMuted}" FontSize="11.5" FontFamily="Consolas"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         ItemContainerStyle="{x:Null}" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

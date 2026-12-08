@@ -1,0 +1,31 @@
+# Build outputs
+bin/
+obj/
+publish/
+installer/
+
+# .NET
+*.user
+*.suo
+*.cache
+*.dotnetuser
+
+# IDE
+.vs/
+.idea/
+*.csproj.user
+
+# Application data (created at runtime)
+%LOCALAPPDATA%\YouTubeDownloader\yt-dlp.exe
+%LOCALAPPDATA%\YouTubeDownloader\download_history.json
+%LOCALAPPDATA%\YouTubeDownloader\cookies.txt
+
+# Runtime files
+yt-dlp.exe
+download_history.json
+cookies.txt
+*.log
+
+# Temporary
+*.tmp
+*.temp
