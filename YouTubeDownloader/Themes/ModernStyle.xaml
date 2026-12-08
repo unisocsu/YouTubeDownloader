@@ -50,7 +50,7 @@
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Template">
-      <ControlTemplate TargetType="Button">
+      <ControlTemplate>
         <Border x:Name="border" Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
@@ -96,7 +96,7 @@
     <Setter Property="Padding" Value="10,8" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="Template">
-      <ControlTemplate TargetType="TextBox">
+      <ControlTemplate>
         <Border x:Name="border" Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
@@ -121,7 +121,7 @@
     <Setter Property="Padding" Value="8,4" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="Template">
-      <ControlTemplate TargetType="ComboBox">
+      <ControlTemplate>
         <Grid>
           <ToggleButton x:Name="toggleButton" Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -152,7 +152,7 @@
     <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="Template">
-      <ControlTemplate TargetType="CheckBox">
+      <ControlTemplate>
         <StackPanel Orientation="Horizontal" Cursor="Hand">
           <Border x:Name="checkBorder" Width="18" Height="18" Background="{StaticResource Surface}"
                   BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
@@ -179,7 +179,7 @@
     <Setter Property="Height" Value="8" />
     <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
     <Setter Property="Template">
-      <ControlTemplate TargetType="ProgressBar">
+      <ControlTemplate>
         <Grid>
           <Border Background="{TemplateBinding Background}" CornerRadius="4" />
           <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="4" />
@@ -221,7 +221,7 @@
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="6,4" />
     <Setter Property="Template">
-      <ControlTemplate TargetType="DataGridCell">
+      <ControlTemplate>
         <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}">
           <ContentPresenter VerticalAlignment="Center" />

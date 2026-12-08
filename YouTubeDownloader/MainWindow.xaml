@@ -4,7 +4,6 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/microsoft.com/2006/xaml"
         xmlns:local="clr-namespace:YouTubeDownloader"
-        mc:Ignorable="d"
         Title="YouTube Downloader — הורדת וידאו, פלייליסטים וערוצים"
         Height="850" Width="1200"
         MinHeight="700" MinWidth="950"
