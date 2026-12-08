@@ -131,7 +131,6 @@
             <ToggleButton x:Name="toggleButton" Background="{TemplateBinding Background}"
                           BorderBrush="{TemplateBinding BorderBrush}"
                           BorderThickness="{TemplateBinding BorderThickness}"
-                          CornerRadius="8"
                           IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
             <ContentPresenter x:Name="contentPresenter" Margin="10,0,30,0"
                               Content="{TemplateBinding SelectionBoxItem}"
