@@ -12,11 +12,11 @@ using YouTubeDownloader.Models;
 namespace YouTubeDownloader.Services;
 
 /// <summary>
-_ עוטף את כלי השורת פקודה yt-dlp:
-_ הורדה אוטומטית של הקובץ הרצה בפעם הראשונה,
-_ אחזור מידע על וידאו,
-_ רשימת פריטים בפלייליסט/ערוץ,
-_ ביצוע הורדה עם דיווח התקדמות בזמן אמת.
+עוטף את כלי השורת פקודה yt-dlp:
+הורדה אוטומטית של הקובץ הרצה בפעם הראשונה,
+אחזור מידע על וידאו,
+רשימת פריטים בפלייליסט/ערוץ,
+ביצוע הורדה עם דיווח התקדמות בזמן אמת.
 /// </summary>
 public class YtDlpService : IDisposable
 {
@@ -43,7 +43,7 @@ public class YtDlpService : IDisposable
     public int ActiveDownloads => _activeProcesses.Count;
 
     /// <summary>
-    _ מוריד את yt-dlp.exe מגיטהאב אם הוא עדיין לא קיים באופן מקומי.
+    מוריד את yt-dlp.exe מגיטהאב אם הוא עדיין לא קיים באופן מקומי.
     /// </summary>
     public async Task<bool> EnsureYtDlpAsync(IProgress<string>? status = null, CancellationToken ct = default)
     {
@@ -73,7 +73,7 @@ public class YtDlpService : IDisposable
     }
 
     /// <summary>
-    _ מריץ את yt-dlp ומחזיר את הפלט הסטנדרטי כמחרוזת.
+    מריץ את yt-dlp ומחזיר את הפלט הסטנדרטי כמחרוזת.
     /// </summary>
     private async Task<string> RunAndCaptureAsync(IEnumerable<string> arguments, CancellationToken ct = default)
     {
@@ -96,7 +96,7 @@ public class YtDlpService : IDisposable
     }
 
     /// <summary>
-    _ מאחזר מידע על וידאו בודד בפורמט JSON דרך --dump-json.
+    מאחזר מידע על וידאו בודד בפורמט JSON דרך --dump-json.
     /// </summary>
     public async Task<VideoInfo?> GetVideoInfoAsync(string url, string? cookieArg = null, CancellationToken ct = default)
     {
@@ -118,7 +118,7 @@ public class YtDlpService : IDisposable
     }
 
     /// <summary>
-    _ מחזיר רשימת פריטים (מצב שטוח) מפלייליסט או ערוץ דרך --flat-playlist.
+    מחזיר רשימת פריטים (מצב שטוח) מפלייליסט או ערוץ דרך --flat-playlist.
     /// </summary>
     public async Task<List<PlaylistEntry>> ListPlaylistAsync(string url, string? cookieArg = null, CancellationToken ct = default)
     {
@@ -152,7 +152,7 @@ public class YtDlpService : IDisposable
     }
 
     /// <summary>
-    _ מבצע הורדה של וידאו/פלייליסט עם דיווח התקדמות לפריט.
+    מבצע הורדה של וידאו/פלייליסט עם דיווח התקדמות לפריט.
     /// </summary>
     public async Task<(bool Success, string FilePath, string Error)> DownloadAsync(
         string url,
@@ -185,7 +185,7 @@ public class YtDlpService : IDisposable
             {
                 "MKV" => "mkv",
                 "WebM" => "webm",
-                _ => "mp4"
+                => "mp4"
             };
             args.AddRange(new[] { "--merge-output-format", mergeFormat });
         }

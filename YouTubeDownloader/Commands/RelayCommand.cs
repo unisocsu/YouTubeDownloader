@@ -4,8 +4,8 @@ using System.Windows.Input;
 namespace YouTubeDownloader.Commands;
 
 /// <summary>
-_ יישום פשוט של ICommand שמקשר בין פעולה למבצע בדליגטים.
-_ נפוץ בדפוס MVVM ללא ספריות חיצוניות.
+יישום פשוט של ICommand שמקשר בין פעולה למבצע בדליגטים.
+נפוץ בדפוס MVVM ללא ספריות חיצוניות.
 /// </summary>
 public class RelayCommand : ICommand
 {

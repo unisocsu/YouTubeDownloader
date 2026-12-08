@@ -16,8 +16,8 @@ using YouTubeDownloader.Services;
 namespace YouTubeDownloader.ViewModels;
 
 /// <summary>
-_ מודל הצמה הראשי של התוכנה. מנהל את המצב המשותף לכל המסכים,
-_ את רשימת ההורדות, את ההיסטוריה הקבועה ואת הפקודות לביצוע הורדות.
+מודל הצמה הראשי של התוכנה. מנהל את המצב המשותף לכל המסכים,
+את רשימת ההורדות, את ההיסטוריה הקבועה ואת הפקודות לביצוע הורדות.
 /// </summary>
 public class MainViewModel : ViewModelBase
 {
@@ -59,17 +59,17 @@ public class MainViewModel : ViewModelBase
         DownloadPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "YouTubeDownloader");
 
         // פקודות
-        BrowseFolderCommand = new RelayCommand(_ => BrowseFolder());
-        ImportCookiesFileCommand = new RelayCommand(_ => ImportCookiesFile());
-        ClearCookiesCommand = new RelayCommand(_ => ClearCookies());
+        BrowseFolderCommand = new RelayCommand(=> BrowseFolder());
+        ImportCookiesFileCommand = new RelayCommand(=> ImportCookiesFile());
+        ClearCookiesCommand = new RelayCommand(=> ClearCookies());
         StartDownloadCommand = new RelayCommand(async param => await StartDownloadAsync(param?.ToString() ?? "video"));
-        CancelAllCommand = new RelayCommand(_ => CancelAllDownloads(), _ => _ytDlp.ActiveDownloads > 0 || Downloads.Any(d => d.IsCancellable));
-        ClearCompletedCommand = new RelayCommand(_ => ClearCompleted(), _ => Downloads.Any(d => d.Status == DownloadStatus.Completed));
-        ClearLogCommand = new RelayCommand(_ => LogEntries.Clear());
-        OpenDownloadFolderCommand = new RelayCommand(_ => OpenDownloadFolder());
-        TestCookiesCommand = new RelayCommand(async _ => await TestCookiesAsync());
-        OpenHistoryFolderCommand = new RelayCommand(_ => OpenHistoryFolder());
-        ClearHistoryCommand = new RelayCommand(_ => ClearHistory(), _ => DownloadHistory.Count > 0);
+        CancelAllCommand = new RelayCommand(=> CancelAllDownloads(), => _ytDlp.ActiveDownloads > 0 || Downloads.Any(d => d.IsCancellable));
+        ClearCompletedCommand = new RelayCommand(=> ClearCompleted(), => Downloads.Any(d => d.Status == DownloadStatus.Completed));
+        ClearLogCommand = new RelayCommand(=> LogEntries.Clear());
+        OpenDownloadFolderCommand = new RelayCommand(=> OpenDownloadFolder());
+        TestCookiesCommand = new RelayCommand(async => await TestCookiesAsync());
+        OpenHistoryFolderCommand = new RelayCommand(=> OpenHistoryFolder());
+        ClearHistoryCommand = new RelayCommand(=> ClearHistory(), => DownloadHistory.Count > 0);
 
         // טעינת היסטוריה קבועה אם קיימת
         LoadHistory();
@@ -85,7 +85,7 @@ public class MainViewModel : ViewModelBase
     }
 
     /// <summary>
-    _ מספר קישורים, כל אחד בשורה נפרדת (להורדה מרובה בבת אחת).
+    מספר קישורים, כל אחד בשורה נפרדת (להורדה מרובה בבת אחת).
     /// </summary>
     private string _urls = string.Empty;
     public string Urls
@@ -204,7 +204,7 @@ public class MainViewModel : ViewModelBase
         {
             var ok = await _ytDlp.EnsureYtDlpAsync(new Progress<string>(s =>
             {
-                _uiContext.Post(_ => StatusMessage = s, null);
+                _uiContext.Post(=> StatusMessage = s, null);
             }), _globalCts.Token);
 
             if (ok)
@@ -386,7 +386,7 @@ public class MainViewModel : ViewModelBase
     private void AddToHistory(DownloadItem item)
     {
         // הוספת העת להיסטוריה עם מצב נוכחי
-        var historyItem = new DownloadItem(item.Id, item.Title, item.Url, _ytDlp, _ => { })
+        var historyItem = new DownloadItem(item.Id, item.Title, item.Url, _ytDlp, => { })
         {
             Format = item.Format,
             Status = item.Status,
@@ -547,7 +547,7 @@ public class MainViewModel : ViewModelBase
     private void Log(string message)
     {
         var line = $"[{DateTime.Now:HH:mm:ss}] {message}";
-        _uiContext.Post(_ => LogEntries.Insert(0, line), null);
+        _uiContext.Post(=> LogEntries.Insert(0, line), null);
     }
 
     public new void Dispose()
@@ -559,7 +559,7 @@ public class MainViewModel : ViewModelBase
 }
 
 /// <summary>
-_ אפשרות איכות להורדה שמוצגת ברשימה הנבחרת בממשק.
+אפשרות איכות להורדה שמוצגת ברשימה הנבחרת בממשק.
 /// </summary>
 public class FormatOption
 {

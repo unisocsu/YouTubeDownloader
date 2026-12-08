@@ -45,7 +45,7 @@ public abstract class ViewModelBase : INotifyPropertyChanged, IDisposable
 }
 
 /// <summary>
-_ helper להעברת אוסף עם התראות על שינויים (נוח ליצירת רשימות במהירות).
+helper להעברת אוסף עם התראות על שינויים (נוח ליצירת רשימות במהירות).
 /// </summary>
 public static class ObservableCollectionExtensions
 {
