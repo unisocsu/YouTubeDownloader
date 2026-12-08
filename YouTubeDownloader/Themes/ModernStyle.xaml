@@ -29,7 +29,7 @@
   <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
   <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}" />
 
-  <system:Double x:Key="CornerRadius">8</system:Double>
+  <CornerRadius x:Key="CornerRadius">8</CornerRadius>
   <system:Double x:Key="ControlHeight">36</system:Double>
 
   <!-- ==================== סגנון בסיס לחלון ==================== -->
