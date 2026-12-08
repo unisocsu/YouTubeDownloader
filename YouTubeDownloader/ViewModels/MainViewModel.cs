@@ -22,7 +22,7 @@ public class MainViewModel : ViewModelBase
     private readonly SynchronizationContext _uiContext;
     private readonly CancellationTokenSource _globalCts = new();
 
-    private readonly string _historyFilePath;
+    private readonly string _historyFilePath = string.Empty;
 
     public MainViewModel()
     {
@@ -53,7 +53,7 @@ public class MainViewModel : ViewModelBase
         BrowseFolderCommand = new RelayCommand(_ => BrowseFolder());
         ImportCookiesFileCommand = new RelayCommand(_ => ImportCookiesFile());
         ClearCookiesCommand = new RelayCommand(_ => ClearCookies());
-        StartDownloadCommand = new RelayCommand(async param => await StartDownloadAsync(param?.ToString() ?? "video"));
+        StartDownloadCommand = new RelayCommand(async param => await StartDownloadAsync(param?.ToString() is string s ? s : "video"));
         CancelAllCommand = new RelayCommand(_ => CancelAllDownloads(), _ => _ytDlp.ActiveDownloads > 0 || Downloads.Any(d => d.IsCancellable));
         ClearCompletedCommand = new RelayCommand(_ => ClearCompleted(), _ => Downloads.Any(d => d.Status == DownloadStatus.Completed));
         ClearLogCommand = new RelayCommand(_ => LogEntries.Clear());
@@ -79,14 +79,14 @@ public class MainViewModel : ViewModelBase
         set => SetProperty(ref _urls, value);
     }
 
-    private string _downloadPath;
+    private string _downloadPath = string.Empty;
     public string DownloadPath
     {
         get => _downloadPath;
         set => SetProperty(ref _downloadPath, value);
     }
 
-    private FormatOption _selectedFormat;
+    private FormatOption _selectedFormat = null!;
     public FormatOption SelectedFormat
     {
         get => _selectedFormat;
@@ -102,7 +102,7 @@ public class MainViewModel : ViewModelBase
         set => SetProperty(ref _audioOnly, value);
     }
 
-    private string _selectedOutputFormat;
+    private string _selectedOutputFormat = string.Empty;
     public string SelectedOutputFormat
     {
         get => _selectedOutputFormat;
@@ -321,7 +321,7 @@ public class MainViewModel : ViewModelBase
         try
         {
             var dir = Path.GetDirectoryName(_historyFilePath);
-            if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
             System.Diagnostics.Process.Start("explorer.exe", dir);
         }
         catch (Exception ex)
@@ -384,7 +384,7 @@ public class MainViewModel : ViewModelBase
         SaveHistory();
         StatusMessage = "History cleared";
         Log("Download history cleared");
-        ClearHistoryCommand.RaiseCanExecuteChanged();
+        ((RelayCommand)ClearHistoryCommand).RaiseCanExecuteChanged();
     }
 
     private async Task StartDownloadAsync(string tab)
@@ -503,7 +503,7 @@ public class MainViewModel : ViewModelBase
         }
         StatusMessage = "Cancelling all active downloads";
         Log("All active downloads cancelled");
-        CancelAllCommand.RaiseCanExecuteChanged();
+        ((RelayCommand)CancelAllCommand).RaiseCanExecuteChanged();
     }
 
     private void ClearCompleted()
@@ -512,7 +512,7 @@ public class MainViewModel : ViewModelBase
         foreach (var d in completed) Downloads.Remove(d);
         StatusMessage = $"Cleared {completed.Count} completed items";
         Log($"Cleared {completed.Count} completed items from list");
-        ClearCompletedCommand.RaiseCanExecuteChanged();
+        ((RelayCommand)ClearCompletedCommand).RaiseCanExecuteChanged();
     }
 
     private void Log(string message)
